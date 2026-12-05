@@ -19,27 +19,27 @@ export function ProductoListContainer({ }) {
     useEffect(() => {
         // async function obtenerProductos() {
         //     try {
-                // const respuesta = await fetch('/data/productos.json')
+        // const respuesta = await fetch('/data/productos.json')
 
-                // if (!respuesta.ok) {
-                //     throw new Error(
-                //         'No se pudo cargar la información de los productos'
-                //     );
-                // }
-                // const datos = await respuesta.json();
-                // setProductos(datos);
+        // if (!respuesta.ok) {
+        //     throw new Error(
+        //         'No se pudo cargar la información de los productos'
+        //     );
+        // }
+        // const datos = await respuesta.json();
+        // setProductos(datos);
 
-                // const productosdb = collection(db, 'productos');
-                // getDocs(productosdb).then((res) => {
-                //     setProductos(res.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
-                // });
+        // const productosdb = collection(db, 'productos');
+        // getDocs(productosdb).then((res) => {
+        //     setProductos(res.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
+        // });
 
-                readProductos().then((res) => {
-                    setProductos(res);
-                    console.log('Productos obtenidos de Firestore:', res);
-                })
+        readProductos().then((res) => {
+            setProductos(res);
+            console.log('Productos obtenidos de Firestore:', res);
+        })
 
-            .catch ((error) => {
+            .catch((error) => {
                 setError(error.message);
             })
 

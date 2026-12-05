@@ -2,7 +2,7 @@ import './App.css';
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from './componentes/Layout/Layout';
 import { ProductoListContainer } from './componentes/Producto/ProductoListContainer/ProductoListContainer';
-import { FormularioProducto } from './componentes/ProductoFormulario/ProductoFormulario/ProductoFormulario';
+import { ProductoFormulario } from './componentes/ProductoFormulario/ProductoFormulario/ProductoFormulario';
 import { Productos } from './componentes/productos';
 import { ProductoDetalleListContainer } from './componentes/ProductoDetalle/ProductoDetalleListContainer/ProductoDetalleListContainer';
 import { FormularioContainer } from './componentes/ProductoFormulario/ProductoFormularioContainer/ProductoFormularioContainer';
@@ -21,6 +21,7 @@ function App() {
       <Route path="/gestion" element={<Gestion/>} />
       <Route path="/cart" element={<Cart/>} />
       <Route path="/producto/:id" element={<ProductoDetalleListContainer />} />
+      <Route path="/nuevo" element={<FormularioContainer />} />
 
       <Route path="*" element={<> <h1>404 - Página no encontrada</h1> <br /> <a href="/">Volver al inicio</a> </> } />
 

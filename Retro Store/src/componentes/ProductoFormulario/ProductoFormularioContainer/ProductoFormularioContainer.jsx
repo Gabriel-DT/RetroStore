@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FormularioProducto } from '../ProductoFormulario/ProductoFormulario';
+import { ProductoFormulario } from '../ProductoFormulario/ProductoFormulario';
 
 const imgbbapiKey = import.meta.env.VITE_IMGBB_API_KEY;
 
@@ -38,10 +38,10 @@ export function FormularioContainer() {
     const manejarEnvio = async (evento) => {
         evento.preventDefault(); // Evito que se recargue la página al enviar el formulario
         // Validamos que el usuario haya seleccionado una imagen
-        if (!imagenFile) {
-            alert("Por favor, selecciona una imagen para el producto.");
-            return;
-        }
+        // if (!imagenFile) {
+        //     alert("Por favor, selecciona una imagen para el producto.");
+        //     return;
+        // }
         // --- Lógica para subir la imagen a Imgbb ---
         
         const formData = new FormData();
@@ -73,8 +73,9 @@ export function FormularioContainer() {
             alert("Hubo un error al subir la imagen. Por favor, intentá de nuevo.");
         }
     };
+    
     return (
-        <FormularioProducto
+        <ProductoFormulario
             datosForm={datosForm}
             manejarCambio={manejarCambio}
             manejarEnvio={manejarEnvio}

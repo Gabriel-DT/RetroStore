@@ -22,33 +22,40 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     const login = async (email, password) => {
-        return auth.signInWithEmailAndPassword(auth, email, password);
+        return signInWithEmailAndPassword(auth, email, password);
     };
 
     const signup = async (email, password) => {
-        return auth.createUserWithEmailAndPassword(auth, email, password);
+        return createUserWithEmailAndPassword(auth, email, password);
     };
 
     const logout = async () => {
-        return auth.signOut();
+        return signOut(auth);
     };
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
             try {
                 if (currentUser) {
-                    const userRef = doc(db, 'usuariosRoles', currentUser.uid);
-
+                    const userRef = doc(db, 'usuarios', currentUser.uid);
                     const userSnap = await getDoc(userRef);
 
-                    const rol = userSnap.exists() ? userSnap.data().rol : 'user';
-
-                    setUser({ ...currentUser, rol });
+                    if (userSnap.exists()) {
+                        const perfil = userSnap.data();
+                        setUser({
+                            ...currentUser,
+                            nombre: perfil.nombre ?? '',
+                            rol: perfil.rol ?? 'user',
+                            staff: perfil.staff === true,
+                        });
+                    } else {
+                        setUser({ ...currentUser, nombre: '', rol: 'user', staff: false });
+                    }
                 } else {
                     setUser(null);
                 }
             } catch (error) {
-                console.error('Error al obtener el rol del usuario:', error);
+                console.error('Error al obtener el perfil del usuario:', error);
                 setUser(null);
             } finally {
                 setLoading(false);

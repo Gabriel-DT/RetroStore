@@ -2,29 +2,26 @@
 
 import { EquipoList } from "../EquipoList/EquipoList"
 import { useState, useEffect } from "react";
-
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../../../firestore/config";
 
 export function EquipoListContainer() {
     const [equipo, setEquipo] = useState([]);
     const [error, setError] = useState(null);
     const [cargando, setCargando] = useState(true);
 
-    // Para el useEffect si no pongo dependencias se ejecuta cada vez. 
-    // Si pongo las dependencias vacías se ejecuta la primera vez que se renderiza el componente.
-    // Si pongo una dependencia puntual se ejecuta cuando se actualiza esa dependencia.
-
     useEffect(() => {
         async function obtenerEquipo() {
             try {
-                const respuesta = await fetch('/data/equipo.json');
+                const usuariosRef = collection(db, 'usuarios');
+                const consultaEquipo = query(usuariosRef, where('staff', '==', true));
+                const snapshot = await getDocs(consultaEquipo);
 
-                if (!respuesta.ok) {
-                    throw new Error(
-                        'No se pudo cargar la información del equipo'
-                    );
-                }
+                const datos = snapshot.docs.map((documento) => ({
+                    id: documento.id,
+                    ...documento.data(),
+                }));
 
-                const datos = await respuesta.json();
                 setEquipo(datos);
 
             } catch (error) {

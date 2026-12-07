@@ -26,7 +26,7 @@ function Header() {
 
           {user ? (
             <>
-              {user.rol === 'admin' && (
+              {user.rol === 'Admin' && (
                 <Link to="/gestion" className={styles.navButton}>Gestionar productos</Link>)}
               <span className={styles.navButton}>{user.email?.split("@")[0]}</span>
               <button onClick={logout} className={styles.navButton}>

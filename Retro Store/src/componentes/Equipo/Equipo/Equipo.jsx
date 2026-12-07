@@ -3,17 +3,17 @@
 import styles from './Equipo.module.css'
 
 // Recibe las props usando destructuring
-export function Equipo({ id, nombre, email, puesto, foto }) {
+export function Equipo({ nombre, rol, imagen, email }) {
 
 
     return (
         <div className={styles.card}>
-            <img src={foto} className={styles.imagen} alt="" />
+            {imagen && <img src={imagen} className={styles.imagen} alt={`Foto de ${nombre}`} />}
             <div className={styles.cardTitle}>
                 <h3>{nombre}</h3>
             </div>
-            <p>{puesto}</p>
-            <p>Email: {email}</p>
+            {rol && <p>{rol}</p>}
+            {email && <p>Email: {email}</p>}
         </div>
     )
 }

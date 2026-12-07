@@ -23,7 +23,7 @@ function App() {
       <Route path="/" element={<Inicio />} />
       <Route path="/productos" element={<ProductoListContainer/>} />
       <Route path="/nosotros" element={<EquipoListContainer/>} />
-      <Route path="/gestion" element={<ProtectedRoutes rolesPermitidos={['admin']}> <Gestion /> </ProtectedRoutes>} />
+      <Route path="/gestion" element={<ProtectedRoutes rolesPermitidos={['Admin']}> <Gestion /> </ProtectedRoutes>} />
       <Route path="/cart" element={<Cart/>} />
       <Route path="/producto/:id" element={<ProductoDetalleListContainer />} />
       <Route path="/nuevo" element={<FormularioContainer />} />

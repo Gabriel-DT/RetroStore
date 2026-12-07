@@ -73,14 +73,15 @@ export function ProductoFormulario({
     return (
         <form onSubmit={manejarEnvio} className={styles.formulario}>
 
-            <h3>
+            <h3 className={styles.title}>
                 {modoEdicion ? "Editar producto" : "Agregar nuevo producto"}
             </h3>
 
-            <div>
-                <label htmlFor="id">ID:</label>
+            <div className={styles.fieldGroup}>
+                <label className={styles.label} htmlFor="id">ID:</label>
                 <input
                     id="id"
+                    className={styles.input}
                     type="text"
                     name="id"
                     value={datosForm.id}
@@ -90,10 +91,11 @@ export function ProductoFormulario({
                 />
             </div>
 
-            <div>
-                <label htmlFor="nombre">Nombre:</label>
+            <div className={styles.fieldGroup}>
+                <label className={styles.label} htmlFor="nombre">Nombre:</label>
                 <input
                     id="nombre"
+                    className={styles.input}
                     type="text"
                     name="nombre"
                     value={datosForm.nombre}
@@ -102,10 +104,11 @@ export function ProductoFormulario({
                 />
             </div>
 
-            <div>
-                <label htmlFor="precio">Precio:</label>
+            <div className={styles.fieldGroup}>
+                <label className={styles.label} htmlFor="precio">Precio:</label>
                 <input
                     id="precio"
+                    className={styles.input}
                     type="number"
                     name="precio"
                     value={datosForm.precio}
@@ -116,10 +119,11 @@ export function ProductoFormulario({
                 />
             </div>
 
-            <div>
-                <label htmlFor="stock">Stock:</label>
+            <div className={styles.fieldGroup}>
+                <label className={styles.label} htmlFor="stock">Stock:</label>
                 <input
                     id="stock"
+                    className={styles.input}
                     type="number"
                     name="stock"
                     value={datosForm.stock}
@@ -130,10 +134,11 @@ export function ProductoFormulario({
                 />
             </div>
 
-            <div>
-                <label htmlFor="imagen">Imagen (URL):</label>
+            <div className={styles.fieldGroup}>
+                <label className={styles.label} htmlFor="imagen">Imagen (URL):</label>
                 <input
                     id="imagen"
+                    className={styles.input}
                     type="url"
                     name="imagen"
                     value={datosForm.imagen}
@@ -141,33 +146,35 @@ export function ProductoFormulario({
                 />
             </div>
 
-            <div>
-                <label htmlFor="detalles">Detalles:</label>
+            <div className={styles.fieldGroup}>
+                <label className={styles.label} htmlFor="detalles">Detalles:</label>
                 <textarea
                     id="detalles"
+                    className={styles.textarea}
                     name="detalles"
                     value={datosForm.detalles}
                     onChange={manejarCambio}
                 />
             </div>
 
-            <div>
-                <label htmlFor="oferta">Producto en oferta:</label>
+            <div className={styles.checkGroup}>
                 <input
                     id="oferta"
+                    className={styles.checkbox}
                     type="checkbox"
                     name="oferta"
                     checked={datosForm.oferta}
                     onChange={manejarCambio}
                 />
+                <label className={styles.label} htmlFor="oferta">Producto en oferta</label>
             </div>
 
-            <button type="submit">
+            <button className={styles.submitButton} type="submit">
                 {modoEdicion ? "Actualizar producto" : "Guardar producto"}
             </button>
 
             {modoEdicion && (
-                <button type="button" onClick={onCancelar}>
+                <button className={styles.cancelButton} type="button" onClick={onCancelar}>
                     Cancelar edición
                 </button>
             )}

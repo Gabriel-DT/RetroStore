@@ -14,7 +14,7 @@ export function ProductoDetalle({ producto, mensaje }) {
             <div className={styles.contador}>
                 <p style={{ margin: '0 10px' }}>{producto?.cantidad}</p>
             </div>
-            <p>{producto?.descripcion}</p>
+            <p>{producto?.detalles}</p>
             <br></br>
            <button>
                 <Link to={`/productos/`}>Volver</Link>

@@ -1,0 +1,100 @@
+ .inicio {
+  min-height: 100%;
+  padding: 32px 20px 48px;
+  box-sizing: border-box;
+}
+
+.hero {
+  max-width: 1120px;
+  margin: 0 auto 36px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #d7e2e6;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right, rgba(200, 90, 84, 0.16), transparent 32%),
+    #edf3f4;
+}
+
+.logo {
+  width: min(520px, 90%);
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.slogan {
+  margin: 12px 0 20px;
+  color: #3f5965;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.verProductos {
+  padding: 10px 16px;
+  border: 1px solid #324f5a;
+  border-radius: 999px;
+  background: #4d6d7a;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.verProductos:hover {
+  background: #3e5d69;
+}
+
+.ofertas {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.tituloSeccion {
+  margin-bottom: 22px;
+}
+
+.tituloSeccion h2 {
+  margin: 6px 0 0;
+  color: #1f2a30;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #c85a54;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.listaOfertas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.sinOfertas,
+.error {
+  padding: 20px;
+  border-radius: 12px;
+  background: #f8f4ef;
+}
+
+.error {
+  color: #9b3c36;
+}
+
+@media (max-width: 560px) {
+  .inicio {
+    padding: 20px 10px 36px;
+  }
+
+  .hero {
+    padding: 28px 12px;
+  }
+}

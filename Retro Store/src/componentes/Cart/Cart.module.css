@@ -1,0 +1,137 @@
+.pagina {
+    max-width: 1100px;
+    margin: 32px auto 48px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.titulo {
+    margin: 0 0 24px;
+    color: #f2f6f7;
+    font-size: 2rem;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    align-items: start;
+    gap: 32px;
+}
+
+.lista {
+    border-top: 1px solid #b9c4c9;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #b9c4c9;
+}
+
+.imagen {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f8f4ef;
+    border: 1px solid #d7e2e6;
+}
+
+.informacion h2 {
+    margin: 0 0 10px;
+    color: #f2f6f7;
+    font-size: 1.25rem;
+}
+
+.informacion p {
+    margin: 5px 0;
+    color: #d7e2e6;
+}
+
+.resumen {
+    position: sticky;
+    top: 24px;
+    padding: 20px;
+    border: 1px solid #b9c4c9;
+    border-radius: 12px;
+    background: #f8f4ef;
+    color: #1f2a30;
+    box-sizing: border-box;
+}
+
+.resumen h2 {
+    margin: 0 0 16px;
+    color: #1f2a30;
+    font-size: 1.25rem;
+}
+
+.resumenFila {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 10px 0;
+    color: #52636b;
+}
+
+.total {
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid #b9c4c9;
+    font-size: 1.15rem;
+    color: #1f2a30;
+}
+
+.botonVaciar {
+    width: 100%;
+    margin-top: 18px;
+    background: #4d6d7a;
+    border: 1px solid #324f5a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #f2f6f7;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botonVaciar:hover {
+    background: #3e5d69;
+}
+
+.vacio {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+.vacio p {
+    color: #d7e2e6;
+}
+
+@media (max-width: 760px) {
+    .pagina {
+        margin-top: 20px;
+    }
+
+    .contenido {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .resumen {
+        position: static;
+    }
+
+    .item {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+
+    .imagen {
+        width: 100px;
+        height: 100px;
+    }
+}

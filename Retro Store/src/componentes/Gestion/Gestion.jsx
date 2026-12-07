@@ -165,7 +165,7 @@ export function Gestion() {
 
     return (
         <div className={styles.container}>
-            <h2>Gestión de productos</h2>
+            <h2>Listado y edición de productos</h2>
 
             <ProductoFormulario
                 datosForm={datosForm}

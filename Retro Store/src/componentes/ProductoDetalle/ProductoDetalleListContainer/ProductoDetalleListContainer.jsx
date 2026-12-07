@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ProductoDetalle } from "../ProductoDetalle/ProductoDetalle";
+import { readProductos } from "../../../services/productosServices";
 
 export function ProductoDetalleListContainer() {
     const { id } = useParams();
@@ -17,28 +18,19 @@ export function ProductoDetalleListContainer() {
     useEffect(() => {
         async function obtenerProducto() {
             try {
-                const respuesta = await fetch('/data/productos.json')
-
-                if (!respuesta.ok) {
-                    throw new Error(
-                        'No se pudo cargar la información de los productos'
-                    );
-                }
-
-                const datos = await respuesta.json();
-                setProducto(datos.find((p) => String(p.id) === String(id)));
-
+                const datos = await readProductos();
+                setProducto(
+                    datos.find((producto) => String(producto.id) === String(id))
+                );
             } catch (error) {
                 setError(error.message);
-
             } finally {
                 setCargando(false);
             }
         }
 
         obtenerProducto();
-    }, []);
-    // como la dependencia está vacia sólo se ejecuta una vez
+    }, [id]);
 
     if (cargando) {
         return <p>Cargando producto, por favor espere...</p>;
@@ -54,7 +46,7 @@ export function ProductoDetalleListContainer() {
     return (
         <ProductoDetalle
             producto={producto}
-            mensaje="Detalle del producto"
+            mensaje="Detalles del producto"
         />
     );
 }

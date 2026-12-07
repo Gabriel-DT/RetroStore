@@ -1,32 +1,34 @@
 .card {
     background: #f8f4ef;
     border: 1px solid #b9c4c9;
-    border-radius: 12px;
-    padding: 18px 14px 20px;
-    width: 100%;
-    max-width: 240px;
-    margin: 0 auto 20px;
-    box-shadow: 0 4px 10px rgba(31, 29, 26, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    width: calc(100% - 40px);
+    max-width: 900px;
+    margin: 32px auto 40px;
+    box-shadow: 0 8px 20px rgba(31, 29, 26, 0.10);
     box-sizing: border-box;
 }
 
 .cardTitle {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 10px;
+    margin-bottom: 18px;
 }
 
 .cardTitle h3 {
     margin: 0;
     color: #1f2a30;
+    font-size: 2rem;
 }
 
 .contador {
     display: flex;
     gap: 10px;
-    justify-content: center;
-    margin: 10px 0;
+    justify-content: flex-start;
+    margin: 12px 0;
 }
 
 .favorito {
@@ -39,16 +41,43 @@
     background: #4d6d7a;
     border: 1px solid #324f5a;
     border-radius: 8px;
-    padding: 8px 12px;
+    padding: 10px 16px;
     font-weight: 600;
     color: #f2f6f7;
+    cursor: pointer;
+}
+
+.card button a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card button:hover {
+    background: #3e5d69;
 }
 
 .imagen {
     width: 100%;
-    height: 180px;
+    height: 420px;
     object-fit: contain;
     border-radius: 12px;
     display: block;
-    margin: 0 auto 12px;
+    margin: 16px auto 20px;
+    background: #fff;
+}
+
+@media (max-width: 560px) {
+    .card {
+        width: calc(100% - 24px);
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .cardTitle h3 {
+        font-size: 1.5rem;
+    }
+
+    .imagen {
+        height: 280px;
+    }
 }

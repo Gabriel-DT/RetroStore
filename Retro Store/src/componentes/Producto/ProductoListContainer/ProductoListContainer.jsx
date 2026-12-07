@@ -67,7 +67,7 @@ export function ProductoListContainer({ }) {
     return (
         <ProductoList
             productos={productos}
-            mensaje="Nuestros productos destacados"
+            mensaje="Todos nuestros productos"
         />
     );
 }

@@ -39,6 +39,12 @@ export const CartProvider = ({ children }) => {
         }
     };
 
+    const removeFromCart = (productId) => {
+        setCart((currentCart) =>
+            currentCart.filter((item) => item.id !== productId)
+        );
+    };
+
     const clearCart = () => {
         setCart([]); // Vacío el carrito
     }
@@ -54,7 +60,7 @@ export const CartProvider = ({ children }) => {
     }
 
     return (
-        <CartContext.Provider value={{ cart, addToCart, clearCart, getCartQuantity, getCartTotal }}>
+        <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, getCartQuantity, getCartTotal }}>
             {children}
         </CartContext.Provider>
     );

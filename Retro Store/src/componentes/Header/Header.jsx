@@ -27,7 +27,11 @@ function Header() {
           {user ? (
             <>
               {user.rol === 'Admin' && (
-                <Link to="/gestion" className={styles.navButton}>Gestionar productos</Link>)}
+                <>
+                  <Link to="/gestion" className={styles.navButton}>Gestionar productos</Link>
+                  <Link to="/cupones" className={styles.navButton}>Gestionar cupones</Link>
+                </>
+              )}
               <span className={styles.navButton}>{user.email?.split("@")[0]}</span>
               <button onClick={logout} className={styles.navButton}>
                 Cerrar sesión

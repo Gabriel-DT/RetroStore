@@ -13,7 +13,7 @@ export const ProtectedRoutes = ({ children, rolesPermitidos = [] }) => {
     }
 
     if (rolesPermitidos.length > 0 && !rolesPermitidos.includes(user.rol)) {
-        return <Navigate to="/login" replace />; // Redirige a la página de inicio si el rol del usuario no está permitido
+        return <Navigate to="/acceso-denegado" replace />;
     }
 
     return children; // Renderiza los componentes hijos si el usuario está autenticado y tiene un rol permitido

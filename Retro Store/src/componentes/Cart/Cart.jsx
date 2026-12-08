@@ -3,7 +3,7 @@ import { useCart } from '../../context/CartContext';
 import styles from './Cart.module.css';
 
 const Cart = () => {
-    const { cart, clearCart, getCartQuantity, getCartTotal } = useCart(); // Obtengo las funciones del contexto para manejar el carrito
+    const { cart, removeFromCart, clearCart, getCartQuantity, getCartTotal } = useCart(); // Obtengo las funciones del contexto para manejar el carrito
 
 
     if (cart.length === 0) {
@@ -23,13 +23,20 @@ const Cart = () => {
                 <section className={styles.lista} aria-label="Productos del carrito">
                     {cart.map((producto) => (
                         <article key={producto.id} className={styles.item}>
-                            <img src={producto.imagen} className={styles.imagen}/>
+                            <img src={producto.imagen} className={styles.imagen} alt={producto.nombre} />
 
                             <div className={styles.informacion}>
                                 <h2>{producto.nombre}</h2>
                                 <p>Precio unitario: ${producto.precio}</p>
                                 <p>Cantidad: {producto.quantity}</p>
                                 <p>Subtotal: ${producto.precio * producto.quantity}</p>
+                                <button
+                                    type="button"
+                                    className={styles.botonEliminar}
+                                    onClick={() => removeFromCart(producto.id)}
+                                >
+                                    Quitar producto
+                                </button>
                             </div>
                         </article>
                     ))}

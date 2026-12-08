@@ -1,0 +1,77 @@
+.contenedor {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  box-sizing: border-box;
+}
+
+.tarjeta {
+  width: min(520px, 100%);
+  padding: 48px 32px;
+  text-align: center;
+  border: 1px solid #d7e2e6;
+  border-radius: 20px;
+  background: #edf3f4;
+  box-shadow: 0 12px 30px rgba(31, 42, 48, 0.08);
+}
+
+.tarjeta h1 {
+  margin: 8px 0 12px;
+  color: #1f2a30;
+}
+
+.tarjeta p {
+  margin: 0 0 24px;
+  color: #3f5965;
+}
+
+.codigo {
+  display: inline-grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 50%;
+  background: #c85a54;
+  color: white;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.acciones a {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.principal {
+  background: #4d6d7a;
+  color: white;
+}
+
+.principal:hover {
+  background: #3e5d69;
+}
+
+.secundario {
+  border: 1px solid #324f5a;
+  color: #324f5a;
+}
+
+@media (max-width: 480px) {
+  .tarjeta {
+    padding: 36px 18px;
+  }
+
+  .acciones {
+    flex-direction: column;
+  }
+}
